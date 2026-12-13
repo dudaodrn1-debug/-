@@ -1,0 +1,29 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Restore bundled artwork
+        run: |
+          base64 --decode app/src/main/assets/river-estuary.webp.b64 > app/src/main/assets/river-estuary.webp
+          base64 --decode app/src/main/assets/medaka.webp.b64 > app/src/main/assets/medaka.webp
+      - name: Build installable release APK
+        run: gradle assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mulmeong-test-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          retention-days: 30
