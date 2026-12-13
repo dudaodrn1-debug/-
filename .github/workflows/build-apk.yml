@@ -18,8 +18,8 @@ jobs:
           gradle-version: '8.9'
       - name: Restore bundled artwork
         run: |
-          base64 --decode app/src/main/assets/river-estuary.webp.b64 > app/src/main/assets/river-estuary.webp
-          base64 --decode app/src/main/assets/medaka.webp.b64 > app/src/main/assets/medaka.webp
+          cat app/src/main/assets/chunks/river.* | base64 --decode > app/src/main/assets/river-estuary.webp
+          cat app/src/main/assets/chunks/fish.* | base64 --decode > app/src/main/assets/medaka.webp
       - name: Build installable release APK
         run: gradle assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
